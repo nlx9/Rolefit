@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b372e">
+  <title>Rolefit — Resume Analyzer</title>
+  <link rel="icon" href="/static/assets/mark.svg">
+  <link rel="preload" href="/static/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#analyzer"><img src="/static/assets/mark.svg" width="38" height="38" alt="">Rolefit</a>
+      <nav id="nav" aria-label="Main"></nav>
+      <div class="utility">
+        <button id="help" class="plain"></button>
+        <div class="divider"></div>
+        <button id="language" class="plain"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="workspace">
+      <div class="hero">
+        <div class="orbits" aria-hidden="true">
+          <div class="stars"></div>
+          <div class="rings"></div>
+          <div class="rings offset"></div>
+          <img src="/static/assets/match.png" fetchpriority="high" alt="">
+        </div>
+        <div class="intro">
+          <h1 id="headline"></h1>
+          <p id="subtitle"></p>
+          <button class="sample" id="sample"></button>
+        </div>
+      </div>
+      <form id="analysis" novalidate>
+        <div class="columns">
+          <section class="panel">
+            <div class="panel-title">
+              <h2 id="resumeTitle"></h2>
+              <button class="text-btn" type="button" id="switchInput"></button>
+            </div>
+            <div id="uploadArea">
+              <input type="file" id="file" accept=".pdf,.docx,.txt" hidden>
+              <button id="drop" type="button" class="dropzone"></button>
+              <div class="attached" id="attached" hidden></div>
+            </div>
+            <div id="resumeBox" class="text-box" hidden>
+              <textarea id="resume" aria-labelledby="resumeTitle" maxlength="30000" dir="auto" spellcheck="false"></textarea>
+              <div class="input-bar"><button type="button" class="tiny" data-paste="resume"></button><span id="resumeCount"></span></div>
+            </div>
+            <p class="error" id="resumeError" role="alert" hidden></p>
+          </section>
+          <section class="panel" id="jobPanel">
+            <div class="panel-title">
+              <h2 id="jobTitle"></h2>
+              <button type="button" class="text-btn" id="browseJobs"></button>
+            </div>
+            <div class="text-box">
+              <textarea id="job" aria-labelledby="jobTitle" maxlength="30000" dir="auto" spellcheck="false"></textarea>
+              <div class="input-bar"><button type="button" class="tiny" data-paste="job"></button><span id="jobCount"></span></div>
+            </div>
+            <p class="error" id="jobError" role="alert" hidden></p>
+          </section>
+          <section class="panel finder" id="finder" hidden></section>
+        </div>
+        <div class="actions">
+          <span class="privacy" id="privacy"></span>
+          <div class="button-row">
+            <button type="button" id="reset" class="plain" hidden></button>
+            <button type="submit" class="primary" id="submit"></button>
+          </div>
+        </div>
+      </form>
+    </section>
+    <section id="output" hidden></section>
+    <section id="history" hidden></section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h2 id="dialogTitle"></h2>
+      <button id="close" class="icon-button"></button>
+    </div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div role="status" id="notice" hidden></div>
+</body>
+</html>

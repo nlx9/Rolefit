@@ -1,0 +1,7 @@
+* text=auto
+*.py text eol=lf
+*.ipynb text eol=lf
+*.joblib binary
+*.png binary
+*.ico binary
+*.woff2 binary
