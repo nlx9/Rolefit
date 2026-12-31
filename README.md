@@ -4,9 +4,13 @@
 
 Rolefit helps applicants answer three questions. Which jobs fit my resume? What evidence is missing from my application? How can I prepare for the interview?
 
-Upload an English resume and paste a job description. The app predicts a **High, Medium or Low** match, shows the skills it found in each text and suggests up to five roles from the Resume–JD dataset. The interface supports English and Arabic, with light and dark themes. The app and models run locally.
+Upload an English resume and choose a job from **Browse jobs** or paste a description. The app predicts a **High, Medium or Low** match, shows the skills it found in each text and suggests up to five roles from the Resume–JD dataset. The interface supports English and Arabic, with light and dark themes. The app and models run locally.
 
-**Review without installing anything** · [Watch the 68-second demo](https://github.com/nlx9/Rolefit/raw/refs/heads/main/docs/Rolefit_Career.mp4) · [Open the training notebook](Resume_JD_Kaggle/finalCode_Jupyter.ipynb) · [Check test metrics](Resume_JD_Kaggle/cs39_matching_results/test_metrics.csv) · [Run on Windows](#run-on-windows)
+**Latest video · Dark mode · 2 min 12 sec · Arabic captions**
+
+[Full HD MP4 (45 MB)](https://github.com/nlx9/Rolefit/raw/refs/heads/main/docs/Rolefit-Dark-1080p.mp4) · [Smaller MP4 (15.5 MB)](https://github.com/nlx9/Rolefit/raw/refs/heads/main/docs/Rolefit-Dark-720p.mp4) · [Follow the demo](#follow-the-demo)
+
+[Open the training notebook](Resume_JD_Kaggle/finalCode_Jupyter.ipynb) · [Check test metrics](Resume_JD_Kaggle/cs39_matching_results/test_metrics.csv) · [Run on Windows](#run-on-windows)
 
 ![Rolefit analyzer with resume upload and target job inputs](docs/rolefit.png)
 
@@ -35,7 +39,7 @@ These measurements cannot predict whether an employer will make an offer. A miss
 
 يساعد **Rolefit** المتقدم للوظيفة على فهم مدى توافق سيرته مع إعلان محدد، ومعرفة المهارات التي ظهرت في النص والمهارات التي تحتاج إلى توضيح أو تعلّم. يمكنه مقارنة الوظائف، ومراجعة صياغة خبراته، ومتابعة خطة للتعلّم، والتدرّب على مقابلة مرتبطة بالوظيفة.
 
-في [تجربة العرض](docs/Rolefit_Career.mp4) تظهر ثلاث مهارات من أصل خمس في السيرة، فتكون التغطية ٦٠٪. عند محاكاة إضافة مهارة بايثون تصبح التغطية ٨٠٪ من دون تغيير الملف الأصلي. يظل تصنيف النموذج ودرجة جودة الكتابة مقياسين منفصلين عن نسبة التغطية.
+في [الفيديو الجديد بالوضع الداكن](https://github.com/nlx9/Rolefit/raw/refs/heads/main/docs/Rolefit-Dark-720p.mp4) نرفع سيرة مريم ونختار وظيفة **Senior Data Scientist** من «تصفّح الوظائف». يصنّف النموذج التوافق بأنه مرتفع، ويجد أربع مهارات من أصل خمس، فتكون التغطية ٨٠٪. وفي تجربة منفصلة على سيرة هنا، ترتفع درجة الكتابة من ٥٠ إلى ٨٥ بعد تعديل جملة واحدة.
 
 تعمل الواجهة بالعربية والإنجليزية. يستخدم تحليل التوافق سيرة وإعلانًا بالإنجليزية، ويمكن الإجابة عن أسئلة المقابلة باللغتين.
 
@@ -58,7 +62,19 @@ The interview engine uses [multilingual MiniLM in ONNX format](https://huggingfa
 
 ## Follow the demo
 
-Use the [synthetic examples](examples/) to review the same inputs as the video. These are functional tests, separate from the evaluation dataset.
+The [synthetic examples](examples/) let you reproduce the walkthrough. They are separate from the evaluation dataset.
+
+| Time | Try it in Rolefit |
+| --- | --- |
+| 00:03 | In Analyzer, upload [Mariam’s PDF](examples/01_Analyzer/A01_Mariam_Adel_Data_Scientist.pdf). Open **Browse jobs**, search for **Data Scientist**, choose **Senior Data Scientist** and run the analysis. |
+| 00:19 | Check the **High** classification and **80%** coverage. Open Skill radar and switch to skill groups. Simulate adding **Artificial Intelligence** to a temporary copy. Coverage rises to **100%**. Open the roadmap and track the suggested task. |
+| 00:47 | Answer the interview questions and inspect the feedback. The report summarizes five practice answers. |
+| 01:10 | Check PDF readability, find suggested jobs, compare five roles by skill coverage and open the report history. |
+| 01:31 | In a fresh tab, open Resume coach and upload [Hana’s PDF](examples/02_Coach/C01_Hana_Ali_Data_Analyst.pdf). Apply the first rewrite to see the writing score change from **50 to 85**. Compare both versions, choose the blue design, export a PDF and check the dashboard. |
+
+### Alternative example
+
+The [earlier 68-second demo](docs/Rolefit_Career.mp4) uses a pasted job description.
 
 1. Upload [Hana’s resume](examples/02_Coach/C01_Hana_Ali_Data_Analyst.pdf) in Analyzer and paste the [Data Analyst posting](examples/03_Job_Descriptions/J06_Data_Analyst.txt). The radar shows three of five detected skills.
 2. Simulate Python alone. Coverage changes from 60% to 80% in the simulation. The original resume stays unchanged. Inspect the roadmap for practice tasks.
