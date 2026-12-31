@@ -1,0 +1,8 @@
+DevOps Engineer
+
+Maintain cloud infrastructure for a logistics company. Build reliable deployment pipelines and run incident recovery exercises.
+
+Experience: 5 years of relevant professional experience.
+Required skills: AWS, Kubernetes, Docker, Terraform, Linux, Jenkins.
+
+Work with service owners to improve monitoring, automate provisioning and maintain clear release procedures. Participate in an on-call rotation.

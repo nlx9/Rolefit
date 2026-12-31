@@ -1,0 +1,8 @@
+Backend Developer
+
+Develop order and payment services for a commerce platform. Design reliable retry handling and keep an audit trail for each transaction.
+
+Experience: 4 years of relevant professional experience.
+Required skills: Python, Django, PostgreSQL, Docker, REST.
+
+Review API changes with client teams, write integration tests and investigate production issues. Experience with database migrations is helpful.

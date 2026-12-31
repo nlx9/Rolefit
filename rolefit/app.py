@@ -12,6 +12,8 @@ from waitress import create_server
 from fetch_data import prepare_data
 
 from matching import catalog, classifier, examples, job_details, parse_resume, predict, recommend, report
+from coach import coach, insights
+from career import register, layout
 from train import MODEL, train
 
 HOST = "127.0.0.1"
@@ -89,6 +91,9 @@ def validate(text):
     return None
 
 
+register(app, validate)
+
+
 @app.errorhandler(413)
 def large_file(_):
     return {"error": "size"}, 413
@@ -104,13 +109,33 @@ def parse():
     if len(data) > MAX_FILE:
         return {"error": "size"}, 413
     try:
-        text = read_file(data, suffix).strip()
+        text = read_file(data, suffix).strip().replace("\r\n", "\n").replace("\r", "\n")
     except Exception:
         return {"error": "unreadable"}, 422
     error = validate(text)
     if error:
         return {"error": "unreadable" if error == "short" else error}, 422
-    return {"text": text, "profile": parse_resume(text)}
+    feedback = coach(text)
+    try:
+        structure = layout(data, suffix)
+    except Exception:
+        structure = {"kind": suffix[1:].upper()}
+    return {"text": text, "profile": feedback["profile"], "feedback": feedback, "layout": structure}
+
+
+@app.post("/api/coach")
+def writing_review():
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return {"error": "short"}, 400
+    resume = body.get("resume")
+    job = body.get("job", "")
+    error = validate(resume)
+    if error:
+        return {"error": error, "field": "resume"}, 422
+    if job and validate(job):
+        return {"error": validate(job), "field": "job"}, 422
+    return coach(resume, job or "")
 
 
 @app.post("/api/analyze")
@@ -129,6 +154,7 @@ def analyze():
     if error:
         return {"error": error, "field": "job"}, 422
     pair = report(parse_resume(resume), job_details(job), predict(resume, [job])[0])
+    insights(resume, job, pair)
     return {"results": [pair]}
 
 

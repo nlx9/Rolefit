@@ -1,0 +1,8 @@
+Data Analyst
+
+Analyze customer subscriptions and renewals for a learning platform. Build monthly dashboards for the commercial and customer support teams.
+
+Experience: 3 years of relevant professional experience.
+Required skills: SQL, Python, Excel, Power BI, Tableau.
+
+Validate source data, explain customer retention trends and agree on metric definitions with finance. Share one example of an analysis that informed a business decision.

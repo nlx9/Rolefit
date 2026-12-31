@@ -118,6 +118,7 @@ def report(profile, job, scores):
     known = set(profile["skills"])
     return {
         "profile": profile, "job": job, "label": max(scores, key=scores.get),
+        "scores": {key: round(value * 100, 1) for key, value in scores.items()},
         "matched": sorted(known & required), "missing": sorted(required - known),
     }
 

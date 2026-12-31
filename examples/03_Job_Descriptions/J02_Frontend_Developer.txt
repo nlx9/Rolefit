@@ -1,0 +1,8 @@
+Frontend Developer
+
+Develop the checkout experience for a travel platform. Work closely with designers on booking forms and accessible error messages.
+
+Experience: 3 years of relevant professional experience.
+Required skills: React, JavaScript, TypeScript, Node.js, Git.
+
+Build reusable components, connect them to our service layer and test changes across browsers. Bring a portfolio showing one customer-facing feature you delivered.

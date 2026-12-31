@@ -8,33 +8,44 @@
   <link rel="icon" href="/static/assets/mark.svg">
   <link rel="preload" href="/static/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/studio.css">
+  <link rel="stylesheet" href="/static/career.css">
+  <script src="/static/theme.js"></script>
   <script type="module" src="/static/app.js"></script>
 </head>
 <body>
+  <button id="shade" tabindex="-1" aria-label="Close"></button>
   <header>
     <div class="wrap topbar">
       <a class="brand" href="#analyzer"><img src="/static/assets/mark.svg" width="38" height="38" alt="">Rolefit</a>
+      <button id="drawerClose" class="icon-button"></button>
       <nav id="nav" aria-label="Main"></nav>
+      <div id="device"></div>
+    </div>
+  </header>
+  <div class="bar">
+    <div class="wrap">
+      <button id="menu" class="icon-button" aria-controls="nav"></button><div id="current"></div>
       <div class="utility">
+        <button id="theme" class="icon-button"></button>
         <button id="help" class="plain"></button>
         <div class="divider"></div>
         <button id="language" class="plain"></button>
       </div>
     </div>
-  </header>
+  </div>
   <main class="wrap">
     <section id="workspace">
       <div class="hero">
         <div class="orbits" aria-hidden="true">
           <div class="stars"></div>
-          <div class="rings"></div>
-          <div class="rings offset"></div>
-          <img src="/static/assets/match.png" fetchpriority="high" alt="">
+          <canvas id="waves"></canvas>
+          <img id="art" src="/static/assets/analyzer.png" fetchpriority="high" alt="">
         </div>
         <div class="intro">
           <h1 id="headline"></h1>
           <p id="subtitle"></p>
-          <button class="sample" id="sample"></button>
+          <div class="hero-links"><button class="sample" id="sample"></button><a id="coachLink" href="#coach"></a></div>
         </div>
       </div>
       <form id="analysis" novalidate>
@@ -67,6 +78,7 @@
             <p class="error" id="jobError" role="alert" hidden></p>
           </section>
           <section class="panel finder" id="finder" hidden></section>
+          <section class="panel" id="coachEmpty" hidden></section>
         </div>
         <div class="actions">
           <span class="privacy" id="privacy"></span>
@@ -76,9 +88,13 @@
           </div>
         </div>
       </form>
+      <div id="quickReview" hidden aria-live="polite"></div>
+      <div id="tools" class="toolrow"></div>
     </section>
+    <section id="studio" hidden></section>
     <section id="output" hidden></section>
     <section id="history" hidden></section>
+    <section id="career" hidden></section>
   </main>
   <dialog id="dialog" aria-labelledby="dialogTitle">
     <div class="dialog-head">

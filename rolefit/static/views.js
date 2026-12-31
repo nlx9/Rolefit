@@ -3,8 +3,8 @@ export const copy = {
   discover: ['Job matches','ترشيحات الوظائف'],
   history: ['History','السجل'],
   how: ['How it works','طريقة الاستخدام'],
-  head: ['Find your <em>fit.</em>','اكتشف <em>مدى توافقك</em>'],
-  sub: ['Compare your resume with a job description to see where you match and which skills are missing.','قارن سيرتك الذاتية بوصف الوظيفة واكتشف المهارات المشتركة والمهارات اللي محتاجة توضيح.'],
+  head: ['Find your <em>best fit.</em>','اكتشف <em>مدى توافقك</em>'],
+  sub: ['Match your resume to a job, uncover skill gaps and try targeted edits before you apply.','قارن سيرتك بالوظيفة، اكتشف المهارات الناقصة وجرّب تحسين صياغتك قبل ما تقدّم.'],
   discoverHead: ['Explore <em>matches.</em>','اكتشف <em>وظائف مناسبة</em>'],
   discoverSub: ['Get up to five role suggestions from the dataset based on your resume and skills.','اعرف أقرب خمس وظائف لسيرتك ومهاراتك من إعلانات مجموعة البيانات.'],
   resumeTitle: ['Your resume','السيرة الذاتية'],
@@ -50,7 +50,7 @@ export const copy = {
   close: ['Close','إغلاق'],
   cancel: ['Cancel','إلغاء'],
   replace: ['Load a sample?','تحميل المثال؟'],
-  replaceBody: ['This will replace the current inputs with an example from the dataset.','هنستبدل المدخلات الحالية بمثال من مجموعة البيانات.'],
+  replaceBody: ['This replaces your current draft with a sample.','هنستبدل النسخة الحالية بمثال للتجربة.'],
   clearBody: ['Remove all analysis reports saved in this tab?','تمسح كل التقارير المحفوظة في التبويب ده؟'],
   search: ['Search by job title or skill','ابحث باسم الوظيفة أو المهارة بالإنجليزية'],
   catalog: ['Choose an example from the Resume–JD dataset.','اختار إعلان من أمثلة مجموعة بيانات Resume–JD.'],
@@ -172,6 +172,34 @@ function profileView(profile, t) {
     <div>${t('skills')}<div class="chips">${chips(profile.skills) || t('none')}</div></div></div></section>`
 }
 
+function distribution(scores,t) {
+  if (!scores) return ''
+  return `<section class="distribution"><b>${t('distribution')}</b>
+    <div class="bands">${['high','medium','low'].map(k=>`<div class="band ${k}">
+      <span>${t(k)} <strong dir="ltr">${scores[k]}%</strong></span>
+      <div><i style="width:${scores[k]}%"></i></div></div>`).join('')}</div>
+    <small>${t('caution')}</small></section>`
+}
+
+function insights(first,t,live) {
+  const {writing,similarity}=first
+  if(!writing) return ''
+  const gap=writing.checks.find(c=>!c.ok)
+  return `<div class="signal-grid"><div><h3>${label('layers',t('similarity'))}</h3>
+    <strong dir="ltr">${similarity==null?'—':similarity+'%'}</strong><p>${t(similarity==null?'noTerms':'simHelp')}</p></div>
+    <div><h3>${label('pencil-line',t('writing'))}</h3><strong dir="ltr">${writing.score}<small>/100</small></strong>
+    <p>${t(gap?gap.key:'allDone')}</p></div>
+    ${distribution(first.scores,t)}</div>
+    ${live?`<div class="coach-cta"><div>${label('wand-sparkles',t('coachSub'))}</div><a class="primary" href="#coach">${t('openCoach')}${icon('arrow-right')}</a></div>`:''}`
+}
+
+function evidenceView(rows,t) {
+  if(!rows?.length) return ''
+  return `<section class="panel evidence"><h2>${label('text-search',t('excerpts'))}</h2><p class="muted">${t('excerptTip')}</p>
+    ${rows.map(row=>`<details><summary>${icon(row.cv?'circle-check':'circle-minus')}<strong dir="ltr">${safe(row.skill)}</strong>${icon('chevron-down')}</summary>
+    <div>${[['yours',row.cv],['required',row.job]].map(([k,v])=>`<div><b>${t(k)}</b><p dir="auto">${v?`${safe(v.prefix)}<mark>${safe(v.term)}</mark>${safe(v.suffix)}`:t('absent')}</p></div>`).join('')}</div></details>`).join('')}</section>`
+}
+
 export function resultsView(report,t,from) {
   const first = report.results[0]
   const isList = report.mode === 'discover'
@@ -181,13 +209,15 @@ export function resultsView(report,t,from) {
   const list = report.results.map((item, index) => `<details class="panel job-detail" ${index===0 ? 'open':''}>
     <summary><h3 dir="auto">${safe(item.job.title)}</h3>${tag(item,t)}${icon('chevron-down')}</summary>
     <p dir="ltr" class="description">${safe(item.job.description)}</p>
+    ${distribution(item.scores,t)}
     ${breakdown(item,t)}
     <button class="plain" data-choice="${index}">${label('arrow-up-right', t('compare'))}</button>
   </details>`).join('')
   const single = `<div class="panel single-report">
     <div class="report-banner"><div><div class="eyebrow">${t('results')}</div><h1 dir="auto">${safe(first.job.title) || t('jobTitle')}</h1></div>
     <div class="prediction">${tag(first,t)}<small>${t('model')}</small></div></div>
-    ${breakdown(first,t)}</div>`
+    ${insights(first,t,from==='input')}
+    ${breakdown(first,t)}</div>${evidenceView(first.evidence,t)}`
   return top + (isList ? `<h1>${t('suggestions')}</h1><p class="muted">${t('examples')}</p>${list}` : single) + profileView(first.profile,t)
 }
 

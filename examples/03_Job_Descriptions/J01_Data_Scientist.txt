@@ -1,0 +1,8 @@
+Data Scientist
+
+Build demand forecasts for a retail planning team. Compare each model against a seasonal baseline and explain forecast errors to buyers.
+
+Experience: 4 years of relevant professional experience.
+Required skills: Python, SQL, Machine Learning, PostgreSQL, AWS.
+
+Own the weekly scoring pipeline, investigate data quality issues and report forecast accuracy by store. Prior experience with time series and production deployments is valuable.
